@@ -1,0 +1,37 @@
+# Spring Boot JWT Authentication API
+
+Système d'authentification sécurisé utilisant Spring Security 6+, JSON Web Tokens (JWT) et une base de données PostgreSQL.
+
+## 🚀 Fonctionnalités
+
+- **Authentification Stateless** : Utilisation de JWT pour la gestion des sessions.
+- **Sécurité** : Configuration de `SecurityFilterChain` avec Spring Security.
+- **Persistance** : Gestion des utilisateurs avec Spring Data JPA et PostgreSQL.
+- **Sécurité des mots de passe** : Chiffrement via BCrypt.
+
+## 🛠️ Technologies utilisées
+
+- **Java 21+** (ou Kotlin)
+- **Spring Boot 3.4+ / 4.0**
+- **Spring Security**
+- **PostgreSQL**
+- **Nimbus JOSE + JWT** (pour la gestion des clés et tokens)
+- **Maven**
+
+## 📋 Prérequis
+
+- [Docker](https://www.docker.com) (recommandé pour la DB) ou une instance PostgreSQL locale.
+- JDK 21 ou supérieur.
+- Votre IDE favori (IntelliJ, VS Code).
+
+## 🔧 Configuration
+
+1. **Base de données** : Créez une base nommée `auth_db` dans PostgreSQL.
+2. **Propriétés** : Modifiez `src/main/resources/application.properties` :
+   ```properties
+   spring.datasource.url=jdbc:postgresql://localhost:5432/auth_db
+   spring.datasource.username=votre_utilisateur
+   spring.datasource.password=votre_mot_de_passe
+
+   # JWT Secret (à changer en production)
+   application.security.jwt.secret-key=404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
